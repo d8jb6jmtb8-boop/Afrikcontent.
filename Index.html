@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfriContent - Création de contenu avec l'IA</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f3ff;
+      color: #171717;
+    }
+
+    header {
+      background: white;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .logo span {
+      color: #7c3aed;
+    }
+
+    .login {
+      color: #7c3aed;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px 50px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      max-width: 750px;
+      margin: auto;
+      line-height: 1.1;
+    }
+
+    .hero h1 span {
+      color: #7c3aed;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 25px auto;
+      color: #666;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 750px;
+      margin: auto;
+      padding-bottom: 80px;
+    }
+
+    .card {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+    }
+
+    .card h2 {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      height: 130px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #7c3aed;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #6d28d9;
+    }
+
+    #result {
+      display: none;
+      margin-top: 30px;
+      padding: 25px;
+      background: #f5f3ff;
+      border-radius: 15px;
+      line-height: 1.7;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .card {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      Afri<span>Content</span>
+    </div>
+
+    <a href="#" class="login">
+      Se connecter
+    </a>
+  </header>
+
+
+  <section class="hero">
+
+    <h1>
+      Créez du contenu professionnel avec
+      <span>l'IA</span>
+    </h1>
+
+    <p>
+      AfriContent aide les entreprises à créer
+      rapidement du contenu pour leurs réseaux sociaux.
+    </p>
+
+  </section>
+
+
+  <main class="container">
+
+    <div class="card">
+
+      <h2>✨ Créez votre publication</h2>
+
+      <label for="business">
+        Nom de votre entreprise
+      </label>
+
+      <input
+        id="business"
+        type="text"
+        placeholder="Exemple : Brams Restaurant"
+      >
+
+
+      <label for="activity">
+        Votre activité
+      </label>
+
+      <input
+        id="activity"
+        type="text"
+        placeholder="Exemple : Restaurant, boutique, menuiserie..."
+      >
+
+
+      <label for="promotion">
+        Que voulez-vous promouvoir ?
+      </label>
+
+      <textarea
+        id="promotion"
+        placeholder="Exemple : Promotion de 20% sur tous nos produits..."
+      ></textarea>
+
+
+      <label for="social">
+        Choisissez un réseau social
+      </label>
+
+      <select id="social">
+
+        <option value="Facebook">
+          Facebook
+        </option>
+
+        <option value="Instagram">
+          Instagram
+        </option>
+
+        <option value="WhatsApp">
+          WhatsApp
+        </option>
+
+        <option value="TikTok">
+          TikTok
+        </option>
+
+      </select>
+
+
+      <button onclick="generateContent()">
+        ✨ Générer mon contenu
+      </button>
+
+
+      <div id="result"></div>
+
+    </div>
+
+  </main>
+
+
+  <footer>
+
+    <p>
+      © 2026 AfriContent — Tous droits réservés
+    </p>
+
+  </footer>
+
+
+  <script>
+
+    function generateContent() {
+
+      const business =
+        document.getElementById("business").value.trim();
+
+      const activity =
+        document.getElementById("activity").value.trim();
+
+      const promotion =
+        document.getElementById("promotion").value.trim();
+
+      const social =
+        document.getElementById("social").value;
+
+      const result =
+        document.getElementById("result");
+
+
+      if (
+        business === "" ||
+        activity === "" ||
+        promotion === ""
+      ) {
+
+        result.style.display = "block";
+
+        result.innerHTML =
+          "⚠️ Veuillez remplir tous les champs.";
+
+        return;
+
+      }
+
+
+      result.style.display = "block";
+
+      result.innerHTML = `
+
+        <h3>✨ Votre publication pour ${social}</h3>
+
+        <br>
+
+        <strong>${business}</strong>
+
+        <br><br>
+
+        🎉 Découvrez ${business}, votre spécialiste
+        en ${activity} !
+
+        <br><br>
+
+        🔥 ${promotion}
+
+        <br><br>
+
+        Ne manquez pas cette occasion !
+        Contactez-nous dès maintenant.
+
+        <br><br>
+
+        #${activity.replace(/\s+/g, "")}
+        #AfriContent
+        #Business
+        #${social}
+
+      `;
+
+    }
+
+  </script>
+
+</body>
+</html>
